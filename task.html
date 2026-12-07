@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Status</title>
+</head>
+<body style="text-align: center;">
+    <h1>Welcome!</h1>
+    <div id="banner" style="background-color: lightgray; padding: 10px;">
+        Click the button to check the system status.
+    </div>
+    <br>
+    <button onclick="checkStatus()">Check System Status</button>
+
+    <script>
+        var banner = document.getElementById("banner");
+
+        var updateBanner = (message, color) => {
+            banner.textContent = message;
+            banner.style.backgroundColor = color;
+        };
+
+        function checkStatus() {
+            updateBanner("System is Checking...", "orange");
+
+            var statusCheck = new Promise(function(resolve) {
+                setTimeout(function() {
+                    resolve(Math.random() > 0.3);
+                }, 1000);
+            });
+
+            statusCheck.then(function(isOnline) {
+                if (isOnline) {
+                    updateBanner("System is Online", "lightgreen");
+                } else {
+                    updateBanner("System is Offline", "tomato");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
