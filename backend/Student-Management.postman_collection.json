@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "Student Management API (CRUD with Image)",
+    "_postman_id": "a6d5c9a1-4b2e-4f88-9a3b-1234567890ab",
+    "description": "Complete CRUD operations with image upload (Cloudinary) for Student Management backend. Import this collection into Postman, select an image file in the `image` field on Create/Update requests, and run Create first to auto-populate `{{studentId}}`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "2. Create Student (with Image)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.student && json.student._id) {",
+              "  pm.collectionVariables.set('studentId', json.student._id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "John Doe", "type": "text" },
+            { "key": "email", "value": "john.doe@example.com", "type": "text" },
+            { "key": "department", "value": "Computer Science", "type": "text" },
+            { "key": "age", "value": "21", "type": "text" },
+            { "key": "password", "value": "password123", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "3. Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "4. Get Student By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "{{studentId}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Update Student (Replace Image)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "John Doe Updated", "type": "text" },
+            { "key": "department", "value": "Information Technology", "type": "text" },
+            { "key": "age", "value": "22", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "{{studentId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Remove Student Image (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"removeImage\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "{{studentId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Delete Student (with Image Cleanup)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "{{studentId}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Register Student (with Optional Image)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.student && json.student._id) {",
+              "  pm.collectionVariables.set('studentId', json.student._id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "Jane Smith", "type": "text" },
+            { "key": "email", "value": "jane.smith@example.com", "type": "text" },
+            { "key": "department", "value": "Data Science", "type": "text" },
+            { "key": "age", "value": "20", "type": "text" },
+            { "key": "password", "value": "secret1234", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "register"]
+        }
+      }
+    },
+    {
+      "name": "9. Login Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"jane.smith@example.com\",\n  \"password\": \"secret1234\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "login"]
+        }
+      }
+    }
+  ]
+}

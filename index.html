@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Web Page</title>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1 class = "cls">MERN Stack Internship</h1>
+    <h3 class = "cls"> This is a H1 tag</h3>
+    <p id = "p"> This is Paragraph tag</p>
+    <p id = 'p1'> I am going to write a para here</p>
+    <h4 class = "csbs">  Pranav  </h4>
+    <h4 class = "csbs">  Prem  </h4>
+    <h4 class = "csbs">  Mathesh  </h4>
+    <h4 class = "csbs">  Siva  </h4>
+    <h4 class = "csbs">  Rilwaan  </h4>
+    <button id="btn">Click Me</button>
+    <h3 id = "h3"></h3>
+    <textarea name="text" id="text" cols="30" rows="10"></textarea>
+</body>
+<script>
+    document.getElementById("p").style.color="red";
+    let ele = document.getElementsByClassName("cls")
+    for(let i = 0;i<ele.length;i++){
+        ele[i].style.backgroundColor="blue"
+        ele[i].style.fontSize="25px"
+    }
+    const elem = document.querySelectorAll('.csbs')
+        elem[0].style.color="red"
+        elem[1].style.color="blue"
+        elem[2].style.color="green"
+    const button = document.getElementById("btn")
+    button.addEventListener("mouseover",()=>{
+        document.getElementById("h2").innerHTML = "Button is Clicked"
+    })
+    button.addEventListener("mouseout",()=>{
+        document.getElementById("h2").innerHTML = "Button is Hovered"
+    })
+    const textArea = document.getElementById("text")
+    textArea.addEventListener("input",()=>{
+        document.getElementById("h2").innerHTML = textArea.value
+    })
+     const txtArea = document.getElementById("text")
+    textArea.addEventListener("keyup",()=>{
+        document.getElementById("h2").
+    })
+</script>
+</html>
