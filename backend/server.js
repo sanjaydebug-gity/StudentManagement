@@ -1,30 +1,40 @@
+import express from "express";
+import helmet from "helmet";
+import errorHandler from "./middleware/errorHandler.js";
+import studentRouter from "./route/studentRouter.js";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import aiRouter from "./route/aiRouter.js";
 
-import dotenv from "dotenv";
-dotenv.config({ path: new URL("./.env", import.meta.url) });
-import dns from "node:dns";
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
-import app from "./app.js";
-import connectDB from "./config/db.js";
+const app = express();
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
+//read json data from request body
+app.use(express.json());
+app.use("/api/ai", aiRouter);
+//read cookies
+app.use(cookieParser());
+//add security header
+app.use(helmet());
+app.use("/api/students", studentRouter);
 
-const PORT = process.env.PORT || 3000;
+//simple api route
+app.get("/api/student", (req, res) => {
+  res.json({
+    message: "student api",
+  });
+});
 
-const startServer = async () => {
-    try {
-        await connectDB();
+app.get("/health",(req,res)=>{
+  res.status(200).json({
+    success:true,
+    message:"backend is running"
+  });
+});
 
-        const server = app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-
-        server.on("error", (error) => {
-            console.error("Server error:", error.message);
-            process.exit(1);
-        });
-
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
-};
-
-startServer();
+app.use(errorHandler);
+export default app;

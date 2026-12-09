@@ -1,53 +1,67 @@
 import axios from "axios";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api/students";
-
 const api = axios.create({
-  baseURL: API_URL,
-  withCredentials: true,
+    baseURL: "http://localhost:5000/api/students",
+    withCredentials: true
 });
 
-export const getAllStudents = async () => {
-  const response = await api.get("/");
-  return response.data;
+// GET ALL STUDENTS
+export const getStudents = async () => {
+    const response = await api.get("/", {
+        withCredentials: true
+    });
+    return response.data;
 };
 
-export const getStudentById = async (id) => {
-  const response = await api.get(`/${id}`);
-  return response.data;
+// ADD STUDENT
+export const addStudent = async (student) => {
+    const response = await api.post("/", student, {
+        withCredentials: true
+    });
+    return response.data;
 };
 
-export const createStudent = async (student) => {
-  const response = await api.post("/", student);
-  return response.data;
-};
-
-export const updateStudentById = async (id, student) => {
-  const response = await api.put(`/${id}`, student);
-  return response.data;
-};
-
-export const deleteStudentById = async (id) => {
-  const response = await api.delete(`/${id}`);
-  return response.data;
-};
-
-export const getStudents = getAllStudents;
-export const addStudent = createStudent;
-export const updateStudent = updateStudentById;
-export const deleteStudent = deleteStudentById;
-
+// REGISTER STUDENT
 export const registerStudent = async (student) => {
-  const payload =
-    student instanceof FormData
-      ? student
-      : { ...student, age: Number(student.age) };
-  const response = await api.post("/register", payload);
-  return response.data;
+    const response = await api.post("/register", student, {
+        withCredentials: true
+    });
+    return response.data;
 };
 
-export const loginStudent = async (student) => {
-  const response = await api.post("/login", student);
-  return response.data;
+// LOGIN STUDENT
+export const loginStudent = async (data) => {
+    const response = await api.post("/login", data, {
+        withCredentials: true
+    });
+    return response.data;
+};
+
+// GET PROFILE
+export const getProfile = async () => {
+    const response = await api.get("/profile", {
+        withCredentials: true
+    });
+    return response.data;
+};
+
+// UPDATE STUDENT
+export const updateStudent = async (id, student) => {
+    const response = await api.put(`/${id}`, student, {
+        withCredentials: true
+    });
+    return response.data;
+};
+
+// DELETE STUDENT
+export const deleteStudent = async (id) => {
+    const response = await api.delete(`/${id}`, {
+        withCredentials: true
+    });
+    return response.data;
+};
+
+export const askAi = async (question) => {
+    const response = await api.post("/ai", { question });
+    return response.data;
 };

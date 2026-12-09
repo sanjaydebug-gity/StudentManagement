@@ -27,7 +27,6 @@ const studentSchema = new mongoose.Schema({
   password:{
     type:String,
     required:true,
-    select:false,
   },
   role:{
     type:String,
@@ -38,7 +37,7 @@ const studentSchema = new mongoose.Schema({
     type:String,
     default:""
   },
-  imagePublicId:{
+  impagePublicId:{
     type:String,
     default:""
   }  

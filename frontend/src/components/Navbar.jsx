@@ -1,3 +1,4 @@
+import React from 'react'
 import { Link } from 'react-router-dom'
 
 function Navbar() {
@@ -8,9 +9,9 @@ function Navbar() {
                 <div className='flex flex-row-1 gap-4'>
                 <Link to='/login' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'>Login</Link>
                 <Link to ='/' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'>Dashboard</Link>
-                <Link to='/about' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> About </Link>
-                <Link to='/help' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Help </Link>
+                <Link to='/profile' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Profile </Link>
                 <Link to='/register' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Register </Link>
+                <Link to='/help' className='text-lg cursor-pointer hover:text-blue-500 hover:text-xl'> Logout </Link>
                 </div>
             </nav>
     )
