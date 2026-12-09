@@ -7,7 +7,7 @@ import { connectTestDB, closeTestDB } from "./setup.js";
 
 beforeAll(async () => {
   await connectTestDB();
-});
+}, 30000);
 
 const agent = request.agent(app);
 
