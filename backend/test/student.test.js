@@ -26,6 +26,7 @@ beforeAll(async () => {
     .send(testStudent);
 
   expect(registration.status).toBe(201);
+  expect(registration.body.student.password).toBeUndefined();
 
   const login = await agent
     .post("/api/students/login")
@@ -36,6 +37,7 @@ beforeAll(async () => {
     });
 
   expect(login.status).toBe(200);
+  expect(login.body.student.password).toBeUndefined();
 }, 30000);
 
 describe("Student CRUD Testing", () => {
@@ -44,6 +46,14 @@ describe("Student CRUD Testing", () => {
     expect(response.statusCode).toBe(200);
     expect(Array.isArray(response.body)).toBe(true);
     expect(response.body).toHaveLength(1);
+  });
+
+  test("POST - Logout clears the session cookie", async () => {
+    const response = await agent.post("/api/students/logout");
+    expect(response.statusCode).toBe(200);
+
+    const profile = await agent.get("/api/students/profile");
+    expect(profile.statusCode).toBe(401);
   });
 });
 

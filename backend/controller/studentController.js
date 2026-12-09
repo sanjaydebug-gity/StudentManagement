@@ -13,7 +13,9 @@ export const registerStudent = async (req, res, next) => {
             age: req.body.age,
             password: hashedPassword,
             role: "student"});
-        res.status(201).json({ message: "Student registered successfully", student });
+        const studentResponse = student.toObject();
+        delete studentResponse.password;
+        res.status(201).json({ message: "Student registered successfully", student: studentResponse });
     } catch (error) {next(error);}
 };
 
@@ -23,9 +25,20 @@ export const loginStudent = async (req,res,next)=>{
         const isMatch = await bcrypt.compare(req.body.password,student.password)
         if(!isMatch){return res.status(401).json({message:"Invalid credentials"})}
         else{const token = jwt.sign({id:student._id,role:student.role},process.env.JWT_SECRET,{expiresIn:"1d"})
+             const studentResponse = student.toObject();
+             delete studentResponse.password;
              res.cookie("token",token,{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax",maxAge:24*60*60*1000})
-             res.status(200).json({message:"Login successful",student})}
+             res.status(200).json({message:"Login successful",student:studentResponse})}
     }catch(error){next(error)}}
+
+export const logoutStudent = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+    });
+    res.status(200).json({ message: "Logged out successfully" });
+};
 
 export const getProfile = async (req,res,next)=>{
     try{const student = await Student.findById(req.user.id).select("-password")

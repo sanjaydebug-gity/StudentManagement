@@ -37,6 +37,11 @@ export const loginStudent = async (data) => {
     return response.data;
 };
 
+export const logoutStudent = async () => {
+    const response = await api.post("/logout");
+    return response.data;
+};
+
 // GET PROFILE
 export const getProfile = async () => {
     const response = await api.get("/profile", {
