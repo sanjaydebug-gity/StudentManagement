@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {Button} from "@/components/ui/button"
+import { getProfile } from "@/services/StudentApi";
 
 
 function Profile() {
@@ -7,8 +8,7 @@ function Profile() {
 
   async function fetchProfile() {
     try {
-      const response = await fetch("http://localhost:5000/api/students/profile",{ credentials: "include" });
-      const data = await response.json();
+      const data = await getProfile();
       setStudent(data.student);
     } catch (error) {
       console.error(error);}
