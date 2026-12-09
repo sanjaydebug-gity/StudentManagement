@@ -17,6 +17,9 @@ app.use("/api/students", studentRouter)
 app.get('/api/student',(req,res)=>{
     res.json({message:"Student API Route"})
 });
+app.get('/health',(req,res)=>{
+    res.status(200).json({success:true,message:"backend is running"})
+});
 app.get('/api/test',(req,res,next)=>{
     next(new Error("Internal Server Error(Demo)"))
 })
