@@ -3,13 +3,16 @@ import cloudinary from "../config/cloudinary.js";
 import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import logger from "../utils/logger.js";
 
 const destroyCloudinaryImage = async (publicId) => {
     if (!publicId) return;
     try {
         await cloudinary.uploader.destroy(publicId);
     } catch (error) {
-        console.error("Failed to remove image from Cloudinary:", error.message);
+        logger.warn("Failed to remove image from Cloudinary", {
+            error: error.message
+        });
     }
 };
 
@@ -198,6 +201,64 @@ export const loginStudent = async (req, res, next) => {
             success: true,
             message: "Login successful",
             student: publicStudent
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getCurrentUser = async (req, res, next) => {
+    try {
+        const student = await Student.findById(req.user.id).select("-password");
+        if (!student) {
+            return res.status(404).json({
+                message: "Student not found",
+                success: false
+            });
+        }
+        res.status(200).json({ success: true, student });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const logoutStudent = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax"
+    });
+    res.status(200).json({
+        success: true,
+        message: "Logout successful"
+    });
+};
+
+export const getDashboard = async (req, res, next) => {
+    try {
+        const [totalStudents, departments, recentStudents] = await Promise.all([
+            Student.countDocuments(),
+            Student.aggregate([
+                { $group: { _id: "$department", value: { $sum: 1 } } },
+                { $sort: { value: -1, _id: 1 } }
+            ]),
+            Student.find()
+                .select("-password")
+                .sort({ _id: -1 })
+                .limit(5)
+        ]);
+
+        res.status(200).json({
+            success: true,
+            data: {
+                totalStudents,
+                departmentCount: departments.length,
+                departments: departments.map((department) => ({
+                    name: department._id,
+                    value: department.value
+                })),
+                recentStudents
+            }
         });
     } catch (error) {
         next(error);

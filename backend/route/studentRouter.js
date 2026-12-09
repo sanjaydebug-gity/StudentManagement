@@ -6,7 +6,10 @@ import {
     updateStudent,
     deleteStudent,
     registerStudent,
-    loginStudent
+    loginStudent,
+    getCurrentUser,
+    logoutStudent,
+    getDashboard
 }
 from '../controller/studentController.js';
 import {
@@ -15,6 +18,7 @@ import {
     validateLoginStudent
 } from "../middleware/validateSchema.js";
 import upload from "../middleware/upload.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 
 
@@ -60,12 +64,15 @@ export const uploadHandler = (req, res) => {
 router.get("/", getStudents);
 router.post("/", parseStudentImage, validateCreateStudent, addStudent);
 
+router.post("/upload", parseStudentImage, uploadHandler);
+router.post("/register", parseStudentImage, validateCreateStudent, registerStudent);
+router.post("/login", validateLoginStudent, loginStudent);
+router.post("/logout", logoutStudent);
+router.get("/me", authMiddleware, getCurrentUser);
+router.get("/dashboard", authMiddleware, getDashboard);
 router.get("/:id", getStudent);
 router.put("/:id", parseStudentImage, validateUpdateStudent, updateStudent);
 router.patch("/:id", parseStudentImage, validateUpdateStudent, updateStudent);
 router.delete("/:id", deleteStudent);
-router.post("/upload", parseStudentImage, uploadHandler);
-router.post("/register", parseStudentImage, validateCreateStudent, registerStudent);
-router.post("/login", validateLoginStudent, loginStudent);
 
 export default router;

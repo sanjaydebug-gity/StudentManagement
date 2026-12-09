@@ -1,6 +1,10 @@
 
+import logger from "../utils/logger.js";
+
 const errorHandler = (err, req, res, next) => {
-    console.error(err);
+    if (res.headersSent) {
+        return next(err);
+    }
 
     let statusCode = err.statusCode || 500;
     let message = err.message || "Internal server error";
@@ -21,6 +25,17 @@ const errorHandler = (err, req, res, next) => {
         statusCode = 400;
         message = "Invalid student ID";
     }
+
+    logger.error("Request failed", {
+        method: req.method,
+        path: req.path,
+        statusCode,
+        error: {
+            name: err.name,
+            message: err.message,
+            stack: err.stack
+        }
+    });
 
     res.status(statusCode).json({
         message,

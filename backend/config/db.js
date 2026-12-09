@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import logger from "../utils/logger.js";
 
 async function connectDB() {
     const primaryUri = process.env.MONGO_URI;
@@ -6,22 +7,25 @@ async function connectDB() {
 
     if (!primaryUri) {
         await mongoose.connect(localUri);
-        console.log("Local MongoDB connected");
+        logger.info("MongoDB connected", { target: "local" });
         return;
     }
 
     try {
         await mongoose.connect(primaryUri, { serverSelectionTimeoutMS: 8000 });
-        console.log("MongoDB Atlas connected");
+        logger.info("MongoDB connected", { target: "atlas" });
     } catch (atlasError) {
-        console.warn("MongoDB Atlas connection failed:", atlasError.message);
-        console.warn("Falling back to local MongoDB:", localUri);
+        logger.warn("MongoDB Atlas connection failed; trying local MongoDB", {
+            error: atlasError.message
+        });
         try {
             await mongoose.connect(localUri, { serverSelectionTimeoutMS: 5000 });
-            console.log("Local MongoDB connected");
+            logger.info("MongoDB connected", { target: "local" });
         } catch (localError) {
-            console.error("Local MongoDB connection failed:", localError.message);
-            process.exit(1);
+            logger.error("Local MongoDB connection failed", {
+                error: localError.message
+            });
+            throw localError;
         }
     }
 }
