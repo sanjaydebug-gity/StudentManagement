@@ -10,8 +10,10 @@ import Help from './components/Help'
 import Crash from './pages/Crash'
 import DashBoard from './pages/DashBoard'
 import Login from './pages/Login'
+import Profile from './pages/Profile'
 import Register from './pages/Register'
-import { getCurrentUser } from './services/StudentApi'
+import AiChat from './components/AiChat'
+import { clearAuthToken, getCurrentUser } from './services/StudentApi'
 
 const App = () => {
   const [authStatus, setAuthStatus] = useState('loading')
@@ -54,13 +56,20 @@ const App = () => {
 
   return (
     <div className='flex min-h-screen flex-col bg-slate-50'>
-      <Navbar onLogout={() => setAuthStatus('unauthenticated')} />
+      <Navbar
+        onLogout={() => {
+          clearAuthToken()
+          setAuthStatus('unauthenticated')
+        }}
+      />
       <div className='flex flex-1'>
         <Sidebar />
         <main className='min-w-0 flex-1'>
           <Routes>
             <Route path='/' element={<DashBoard />} />
             <Route path='/students' element={<Students />} />
+            <Route path='/ai' element={<AiChat />} />
+            <Route path='/profile' element={<Profile />} />
             <Route path='/about' element={<About />} />
             <Route path='/settings' element={<Settings />} />
             <Route path='/help' element={<Help />} />

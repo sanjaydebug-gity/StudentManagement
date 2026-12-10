@@ -19,6 +19,8 @@ import {
 } from "../middleware/validateSchema.js";
 import upload from "../middleware/upload.js";
 import authMiddleware from "../middleware/authMiddleware.js";
+import askGemini from "../controller/aiController.js";
+import aiRateLimiter from "../middleware/aiRateLimiter.js";
 
 
 
@@ -68,7 +70,9 @@ router.post("/upload", parseStudentImage, uploadHandler);
 router.post("/register", parseStudentImage, validateCreateStudent, registerStudent);
 router.post("/login", validateLoginStudent, loginStudent);
 router.post("/logout", logoutStudent);
+router.post("/ai", aiRateLimiter, askGemini);
 router.get("/me", authMiddleware, getCurrentUser);
+router.get("/profile", authMiddleware, getCurrentUser);
 router.get("/dashboard", authMiddleware, getDashboard);
 router.get("/:id", getStudent);
 router.put("/:id", parseStudentImage, validateUpdateStudent, updateStudent);

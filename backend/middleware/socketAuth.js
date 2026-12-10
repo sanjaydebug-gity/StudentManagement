@@ -6,7 +6,9 @@ const socketAuth = (socket, next) => {
         .split(";")
         .map((cookie) => cookie.trim())
         .find((cookie) => cookie.startsWith("token="));
-    const token = tokenCookie?.slice("token=".length);
+    const cookieToken = tokenCookie?.slice("token=".length);
+    const authToken = socket.handshake.auth?.token;
+    const token = authToken || cookieToken;
 
     if (!token) {
         return next(new Error("Authentication error: Token not found"));

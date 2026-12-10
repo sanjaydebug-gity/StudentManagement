@@ -5,19 +5,19 @@ dotenv.config();
 
 import { connectTestDB, closeTestDB } from "./setup.js";
 
+const agent = request.agent(app);
+const testEmail = process.env.TEST_EMAIL || "test.student@example.com";
+const testPassword = process.env.TEST_PASSWORD || "password123";
+
 beforeAll(async () => {
   await connectTestDB();
-}, 30000);
 
-const agent = request.agent(app);
-
-beforeAll(async () => {
   const testStudent = {
     name: "Test Student",
-    email: process.env.TEST_EMAIL,
+    email: testEmail,
     department: "Computer Science",
     age: 22,
-    password: process.env.TEST_PASSWORD,
+    password: testPassword,
   };
 
   const registration = await agent
@@ -32,13 +32,13 @@ beforeAll(async () => {
     .post("/api/students/login")
     .set("Content-Type", "application/json; charset=utf-8")
     .send({
-      email: process.env.TEST_EMAIL,
-      password: process.env.TEST_PASSWORD,
+      email: testEmail,
+      password: testPassword,
     });
 
   expect(login.status).toBe(200);
   expect(login.body.student.password).toBeUndefined();
-}, 30000);
+}, 120000);
 
 describe("Student CRUD Testing", () => {
   test("GET - List students", async () => {

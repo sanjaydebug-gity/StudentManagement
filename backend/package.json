@@ -27,7 +27,8 @@
     "mongoose": "^9.13.1",
     "multer": "^2.5.0",
     "sanitize-html": "^2.18.2",
-    "socket.io": "^4.8.4"
+    "socket.io": "^4.8.4",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
     "jest": "^30.5.2",

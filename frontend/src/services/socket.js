@@ -1,5 +1,5 @@
 import { io } from "socket.io-client";
-import { API_URL } from "./StudentApi";
+import { API_URL, getAuthToken } from "./StudentApi";
 
 const socketUrl =
   import.meta.env.VITE_SOCKET_URL ||
@@ -8,6 +8,9 @@ const socketUrl =
 const socket = io(socketUrl, {
   withCredentials: true,
   autoConnect: false,
+  auth: (cb) => {
+    cb({ token: getAuthToken() });
+  },
 });
 
 export default socket;
