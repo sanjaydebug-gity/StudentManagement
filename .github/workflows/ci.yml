@@ -70,4 +70,8 @@ jobs:
           MONGO_URI: ${{ secrets.MONGO_URI }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           NODE_ENV: test
+<<<<<<< HEAD
           
+=======
+          
+>>>>>>> adc67e61d0858fd3f9c3bcbb7dbb2d472a387e98
