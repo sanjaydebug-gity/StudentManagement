@@ -4,6 +4,12 @@ import { MongoMemoryServer } from "mongodb-memory-server";
 let mongoServer;
 
 export async function connectTestDB() {
+  const testMongoUri = process.env.TEST_MONGO_URI;
+  if (testMongoUri) {
+    await mongoose.connect(testMongoUri, { serverSelectionTimeoutMS: 10000 });
+    return;
+  }
+
   mongoServer = await MongoMemoryServer.create();
   await mongoose.connect(mongoServer.getUri());
 }

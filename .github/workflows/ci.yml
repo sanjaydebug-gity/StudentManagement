@@ -44,6 +44,17 @@ jobs:
     name: Backend Tests
     runs-on: ubuntu-latest
 
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     needs: frontend-build
 
     defaults:
@@ -67,7 +78,7 @@ jobs:
       - name: Run backend tests
         run: npm test
         env:
-          MONGO_URI: ${{ secrets.MONGO_URI }}
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/student_management_test
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           NODE_ENV: test
           
