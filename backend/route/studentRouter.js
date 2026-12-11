@@ -16,9 +16,9 @@ router.post("/",authMiddleware,roleMiddleware("admin"),upload.single("file"),val
 router.get("/",authMiddleware,roleMiddleware("admin","student"),getAllStudents)
 router.get("/profile",authMiddleware,roleMiddleware("admin","student"),getProfile)  
 router.post("/ai",aiRateLimiter,askGemini)
-router.get("/:id",roleMiddleware("admin","student"),getStudentById)
-router.put("/:id",roleMiddleware("admin"),updateStudentById)
-router.delete("/:id",roleMiddleware("admin"),deleteStudentById)
+router.get("/:id",authMiddleware,roleMiddleware("admin","student"),getStudentById)
+router.put("/:id",authMiddleware,roleMiddleware("admin"),updateStudentById)
+router.delete("/:id",authMiddleware,roleMiddleware("admin"),deleteStudentById)
 
 
 export default router;
