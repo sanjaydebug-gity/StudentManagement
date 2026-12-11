@@ -8,12 +8,17 @@ const socketAuth = (socket, next) => {
 
     let token;
     try {
-        const cookieHeader = socket.handshake.headers.cookie || "";
-        const tokenCookie = cookieHeader
-            .split(";")
-            .map((cookie) => cookie.trim())
-            .find((cookie) => cookie.startsWith("token="));
-        token = tokenCookie ? decodeURIComponent(tokenCookie.slice("token=".length)) : null;
+        const authToken = socket.handshake.auth?.token;
+        if (typeof authToken === "string" && authToken) {
+            token = authToken;
+        } else {
+            const cookieHeader = socket.handshake.headers.cookie || "";
+            const tokenCookie = cookieHeader
+                .split(";")
+                .map((cookie) => cookie.trim())
+                .find((cookie) => cookie.startsWith("token="));
+            token = tokenCookie ? decodeURIComponent(tokenCookie.slice("token=".length)) : null;
+        }
     } catch {
         return next(new Error("Invalid authentication token"));
     }

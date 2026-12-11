@@ -163,6 +163,15 @@ export const deleteStudent = async (req, res, next) => {
     }
 };
 
+const getCookieOptions = () => {
+    const isProduction = process.env.NODE_ENV === "production";
+    return {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+    };
+};
+
 export const loginStudent = async (req, res, next) => {
     try {
         const student = await Student.findOne({ email: req.body.email }).select("+password");
@@ -188,9 +197,7 @@ export const loginStudent = async (req, res, next) => {
         );
 
         res.cookie("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
+            ...getCookieOptions(),
             maxAge: 24 * 60 * 60 * 1000
         });
 
@@ -200,6 +207,7 @@ export const loginStudent = async (req, res, next) => {
         res.status(200).json({
             success: true,
             message: "Login successful",
+            token,
             student: publicStudent
         });
     } catch (error) {
@@ -223,11 +231,7 @@ export const getCurrentUser = async (req, res, next) => {
 };
 
 export const logoutStudent = (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax"
-    });
+    res.clearCookie("token", getCookieOptions());
     res.status(200).json({
         success: true,
         message: "Logout successful"
