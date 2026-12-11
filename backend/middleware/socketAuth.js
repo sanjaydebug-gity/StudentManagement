@@ -15,18 +15,18 @@ const socketAuth = (socket, next) => {
             .find((cookie) => cookie.startsWith("token="));
         token = tokenCookie ? decodeURIComponent(tokenCookie.slice("token=".length)) : null;
     } catch {
-        return next(new Error("Invalid authentication token"));
+        return next(new Error("Authentication error: Invalid authentication token"));
     }
 
     if (!token) {
-        return next(new Error("Authentication required"));
+        return next(new Error("Authentication error: Token not found"));
     }
 
     try {
         socket.data.user = jwt.verify(token, secret);
         return next();
     } catch {
-        return next(new Error("Invalid or expired token"));
+        return next(new Error("Authentication error: Invalid or expired token"));
     }
 };
 

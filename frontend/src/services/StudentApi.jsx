@@ -1,7 +1,10 @@
 import axios from "axios";
 
+export const API_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:3000/api/students";
+
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api/students",
+    baseURL: API_URL,
     withCredentials: true
 });
 
@@ -12,6 +15,8 @@ export const getStudents = async () => {
     });
     return response.data;
 };
+
+export const getAllStudents = getStudents;
 
 // ADD STUDENT
 export const addStudent = async (student) => {
@@ -44,7 +49,7 @@ export const logoutStudent = async () => {
 
 // GET PROFILE
 export const getProfile = async () => {
-    const response = await api.get("/profile", {
+    const response = await api.get("/me", {
         withCredentials: true
     });
     return response.data;
@@ -63,6 +68,17 @@ export const deleteStudent = async (id) => {
     const response = await api.delete(`/${id}`, {
         withCredentials: true
     });
+    return response.data;
+};
+
+export const createStudent = addStudent;
+export const updateStudentById = updateStudent;
+export const deleteStudentById = deleteStudent;
+
+export const getCurrentUser = getProfile;
+
+export const getDashboard = async () => {
+    const response = await api.get("/dashboard");
     return response.data;
 };
 
